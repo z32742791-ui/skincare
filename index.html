@@ -83,6 +83,11 @@ svg{width:22px;height:22px;flex:none}
 .msg p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
 .del{margin-left:auto;border:0;background:none;color:var(--mute);font:500 12px Manrope,sans-serif;cursor:pointer;text-decoration:underline}
 .status{color:var(--mute);font-size:14px}
+
+.rem{margin-top:34px}
+.box label{font-size:13px;font-weight:600;color:var(--accent);display:grid;gap:4px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.send.alt{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
 </style>
 </head>
 <body>
@@ -96,11 +101,13 @@ svg{width:22px;height:22px;flex:none}
 <div style="height:16px"></div>
 <section class="panel am" id="am"></section>
 <section class="panel pm" id="pm"></section>
+<section class="rem"><h2 class="gh">Напоминания</h2><p class="gs">Утро с 6:00, вечер около 21:00. Время можно изменить.</p><div class="box"><div class="row"><label>Утренний уход<input id="tam" type="time"></label><label>Вечерний уход<input id="tpm" type="time"></label></div><div class="btns"><button class="send" id="ics" type="button">Добавить в календарь</button><button class="send alt" id="ntf" type="button">Включить уведомления</button></div><div class="status" id="rst">Календарь надёжнее всего: напоминание придёт даже при закрытой странице. Уведомления работают, пока страница открыта.</div></div></section>
 <section class="guide"><h2 class="gh">Как пользоваться</h2><p class="gs">Коротко о каждом средстве: когда, как и на что обратить внимание.</p><div class="cards"><article class="gc"><div class="gt"><div class="ill"><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="26" y="34" width="28" height="38" rx="8" fill="var(--accent)"/><rect x="31" y="44" width="18" height="16" rx="3" fill="var(--card)"/><rect x="34" y="26" width="12" height="9" fill="var(--head)"/><path d="M33 26c0-8 3-14 7-14s7 6 7 14z" fill="var(--head)"/></svg></div><h3>Ретинол</h3></div><dl><dt>Когда</dt><dd>Только вечером. Начните с 2 раз в неделю, затем 3. Концентрацию берите низкую (около 0,3%).</dd><dt>Как наносить</dt><dd>Подождите 15–20 минут после умывания, кожа должна быть сухой. Одной горошины хватит на всё лицо. Обходите глаза, углы носа и рта. Сверху нанесите крем.</dd><dt>Осторожно</dt><dd>Утром всегда SPF. Не ставьте в один вечер с кислотами. При беременности и планировании сначала к врачу.</dd></dl></article><article class="gc"><div class="gt"><div class="ill"><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="14" y="26" width="52" height="14" rx="5" fill="var(--head)"/><rect x="18" y="40" width="44" height="30" rx="9" fill="var(--accent)"/><rect x="26" y="49" width="28" height="12" rx="3" fill="var(--card)"/></svg></div><h3>Восстанавливающий крем</h3></div><dl><dt>Когда</dt><dd>Утром и вечером. Главный шаг в дни отдыха и после ретинола или кислот.</dd><dt>Как наносить</dt><dd>Наносите на слегка влажную кожу, тонким слоем, после сывороток. Ищите церамиды, пантенол, ниацинамид. Хватит порции размером с фасоль.</dd><dt>Осторожно</dt><dd>Если крем щиплет, жжёт или краснеет кожа, замените его на более простой, без отдушек.</dd></dl></article><article class="gc"><div class="gt"><div class="ill"><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="30" y="10" width="20" height="10" rx="3" fill="var(--head)"/><path d="M33 20h14v8c8 3 11 8 11 16v20a6 6 0 0 1-6 6H28a6 6 0 0 1-6-6V44c0-8 3-13 11-16z" fill="var(--accent)"/><path d="M40 40c-5 6-7 9-7 12a7 7 0 0 0 14 0c0-3-2-6-7-12z" fill="var(--card)"/></svg></div><h3>Кислоты (AHA / BHA)</h3></div><dl><dt>Когда</dt><dd>Вечером, 1–2 раза в неделю. Новичкам лучше начать с одного раза.</dd><dt>Как наносить</dt><dd>На чистую сухую кожу, ватным диском или руками. Тоник и сыворотку не смывают, пилинг держат ровно столько, сколько указано (обычно 5–10 минут). Затем успокаивающий крем.</dd><dt>Осторожно</dt><dd>Не сочетайте с ретинолом и другими активами в один вечер. Утром SPF. Избегайте зоны вокруг глаз.</dd></dl></article><article class="gc"><div class="gt"><div class="ill"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 10c-15 0-24 10-24 26 0 20 11 34 24 34s24-14 24-34c0-16-9-26-24-26z" fill="var(--accent)"/><ellipse cx="30" cy="34" rx="6" ry="3" fill="var(--card)"/><ellipse cx="50" cy="34" rx="6" ry="3" fill="var(--card)"/><rect x="33" y="54" width="14" height="5" rx="2.5" fill="var(--card)"/></svg></div><h3>Маски</h3></div><dl><dt>Когда</dt><dd>1–2 раза в неделю, в вечер «Маска» по расписанию.</dd><dt>Как наносить</dt><dd>На чистую кожу после очищения. Глиняную держат около 10 минут и смывают, пока не пересохла до трещин. Тканевую снимают через 15–20 минут, остатки втирают. Затем крем.</dd><dt>Осторожно</dt><dd>Не делайте в тот же вечер с ретинолом или кислотами. Глина подходит больше жирной коже, сухой нужна увлажняющая.</dd></dl></article></div></section>
 <section class="disc"><h2 class="gh">Советы</h2><p class="gs">Общие правила для безопасного и эффективного ухода.</p><ul class="tips"><li><b>Патч-тест.</b> Новое средство сначала нанесите на небольшой участок за ухом или на сгиб локтя и подождите сутки.</li><li><b>По одному активу.</b> Вводите ретинол, кислоты и новые сыворотки по очереди, с паузой в 2–3 недели. Так понятно, на что реагирует кожа.</li><li><b>Порядок нанесения.</b> От самой жидкой текстуры к самой плотной: тоник, сыворотка, крем, утром SPF.</li><li><b>Терпение.</b> Первые результаты ретинола и кислот видны через 4–8 недель. Больше средства не значит быстрее.</li><li><b>SPF каждый день.</b> Ретинол и кислоты делают кожу чувствительнее к солнцу. Без защиты эффект теряется.</li><li><b>Слушайте кожу.</b> Стянутость, шелушение и жжение сигнал сделать паузу и вернуться к увлажнению и крему.</li></ul></section>
 <p class="note">Это пример схемы, а не медицинская рекомендация. Кислоты и ретинол не ставят на один вечер. Если кожа реагирует покраснением или жжением, сделайте паузу и посоветуйтесь с дерматологом.</p>
 </main>
 <script>
+var T={am:"06:00",pm:"21:00"};try{var _t=JSON.parse(localStorage.getItem("skin-times")||"null");if(_t&&_t.am&&_t.pm)T=_t}catch(e){}
 var NAMES=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
 var FULL=["Понедельник","Вторник","Среда","Четверг","Пятница","Суббота","Воскресенье"];
 var MORNING=[
@@ -138,8 +145,8 @@ NAMES.forEach(function(n,i){var d=document.createElement("button");d.type="butto
 d.setAttribute("aria-selected",i===sel);d.innerHTML=n+'<small>'+NIGHT[i].f.slice(0,7)+(NIGHT[i].f.length>7?'…':'')+'</small>';
 d.onclick=function(){sel=i;render()};b.appendChild(d)});
 document.getElementById("focus").textContent=FULL[sel]+": "+NIGHT[sel].f.toLowerCase();
-block("am","Утро","Очистить, защитить, нанести SPF",MORNING,true);
-block("pm","Вечер","Смыть день и дать коже поработать ночью",NIGHT[sel].s,false);
+block("am","Утро · "+T.am,"Очистить, защитить, нанести SPF",MORNING,true);
+block("pm","Вечер · "+T.pm,"Смыть день и дать коже поработать ночью",NIGHT[sel].s,false);
 document.querySelectorAll(".step input").forEach(function(c){c.onchange=function(){done[c.dataset.k]=c.checked;save();progress()}});
 progress()}
 var root=document.documentElement;
@@ -149,5 +156,35 @@ root.setAttribute("data-theme",dark?"light":"dark")};
 render();
 </script>
 
+<script>
+(function(){
+var am=document.getElementById("tam"),pm=document.getElementById("tpm"),st=document.getElementById("rst");
+am.value=T.am;pm.value=T.pm;
+function saveT(){T.am=am.value||"06:00";T.pm=pm.value||"21:00";try{localStorage.setItem("skin-times",JSON.stringify(T))}catch(e){}render()}
+am.onchange=saveT;pm.onchange=saveT;
+function p2(n){return("0"+n).slice(-2)}
+function ymd(d){return""+d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())}
+var BY=["MO","TU","WE","TH","FR","SA","SU"];
+function ev(id,sum,desc,d,time,rule){return["BEGIN:VEVENT","UID:"+id+"@skincare","DTSTAMP:"+ymd(new Date())+"T000000Z","DTSTART:"+ymd(d)+"T"+time.replace(":","")+"00","DURATION:PT15M","RRULE:"+rule,"SUMMARY:"+sum,"DESCRIPTION:"+desc,"BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:"+sum,"END:VALARM","END:VEVENT"].join("\r\n")}
+document.getElementById("ics").onclick=function(){
+var now=new Date(),cur=(now.getDay()+6)%7,out=[];
+out.push(ev("am","Утренний уход за кожей",MORNING.map(function(x){return x[0]}).join(" / "),now,T.am,"FREQ=DAILY"));
+NIGHT.forEach(function(n,i){var d=new Date(now);d.setDate(now.getDate()+((i-cur+7)%7));
+out.push(ev("pm"+i,"Вечерний уход: "+n.f,n.s.map(function(x){return x[0]}).join(" / "),d,T.pm,"FREQ=WEEKLY;BYDAY="+BY[i]))});
+var txt="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//skincare//RU\r\nCALSCALE:GREGORIAN\r\n"+out.join("\r\n")+"\r\nEND:VCALENDAR";
+var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/calendar;charset=utf-8"}));a.download="skincare.ics";
+document.body.appendChild(a);a.click();a.remove();
+st.textContent="Файл skincare.ics скачан. Откройте его, и события добавятся в календарь телефона или компьютера."};
+document.getElementById("ntf").onclick=function(){
+if(!("Notification" in window)){st.textContent="Этот браузер не поддерживает уведомления. Используйте календарь.";return}
+Notification.requestPermission().then(function(p){st.textContent=p==="granted"?"Уведомления включены. Они приходят, пока страница открыта в браузере.":"Уведомления запрещены в настройках браузера."})};
+var fired={};
+setInterval(function(){
+if(!("Notification" in window)||Notification.permission!=="granted")return;
+var d=new Date(),hm=p2(d.getHours())+":"+p2(d.getMinutes()),day=d.toDateString();
+[["am","Утренний уход","Очистить кожу и нанести SPF"],["pm","Вечерний уход","Сегодня: "+NIGHT[(d.getDay()+6)%7].f.toLowerCase()]].forEach(function(r){
+if(hm===T[r[0]]&&fired[r[0]]!==day){fired[r[0]]=day;try{new Notification(r[1],{body:r[2]})}catch(e){}}})},20000);
+})();
+</script>
 </body>
 </html>
