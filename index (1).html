@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Информатика: курс с тестами</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--bg:#faf6ff;--surface:#fff;--ink:#2b2750;--muted:#625e8c;--line:#e6defa;--accent:#c3b1ff;--accent-ink:#2b2750;--pink:#ffb3d1;--blue:#a9d0ff;--br:#cc4764;--brbg:#ffe9ee;--acx:#6a55c9;--ok:#157a4b;--okbg:#e2f5ea;--bad:#b3322f;--badbg:#fbe7e6;--code:#f1ebff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1a30;--surface:#28254a;--ink:#f3f0ff;--muted:#bdb8e6;--line:#3d3868;--accent:#c3b1ff;--accent-ink:#1c1a30;--pink:#ffb3d1;--blue:#a9d0ff;--br:#ff9bb0;--brbg:#3b2638;--acx:#c3b1ff;--ok:#5fd596;--okbg:#12362a;--bad:#ff8a85;--badbg:#3b1e1e;--code:#322e58;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1c1a30;--surface:#28254a;--ink:#f3f0ff;--muted:#bdb8e6;--line:#3d3868;--accent:#c3b1ff;--accent-ink:#1c1a30;--pink:#ffb3d1;--blue:#a9d0ff;--br:#ff9bb0;--brbg:#3b2638;--acx:#c3b1ff;--ok:#5fd596;--okbg:#12362a;--bad:#ff8a85;--badbg:#3b1e1e;--code:#322e58;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 18px 64px}
+h1{font-size:2rem;line-height:1.15;margin:8px 0 6px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.45rem;line-height:1.25;margin:4px 0 14px;font-weight:800}
+p{margin:0 0 14px}.muted{color:var(--muted)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:14px 0 22px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--accent),var(--pink));transition:width .3s}
+.topic{display:flex;width:100%;align-items:center;gap:14px;text-align:left;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.topic:hover{border-color:var(--accent)}
+.topic b{display:block;font-weight:800}
+.topic small{color:var(--muted)}
+.badge{margin-left:auto;flex:none;font-weight:800;font-size:.9rem;padding:4px 10px;border-radius:20px;background:var(--code);color:var(--muted)}
+.badge.done{background:var(--okbg);color:var(--ok)}
+.ico{flex:none;width:42px;height:42px;border-radius:10px;background:var(--code);display:grid;place-items:center;font:500 .95rem "JetBrains Mono",monospace;color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.lesson h3{margin:20px 0 6px;font-size:1.05rem}
+.lesson code,.lesson pre{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;background:var(--code);border-radius:6px;font-size:.9rem}
+.lesson code{padding:1px 6px}.lesson pre{padding:12px 14px;overflow-x:auto;margin:0 0 14px}
+.lesson ul{padding-left:20px;margin:0 0 14px}
+.btn{background:linear-gradient(135deg,var(--blue),var(--accent),var(--pink));color:var(--accent-ink);border:0;border-radius:10px;padding:12px 20px;font-weight:800}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.opt{display:block;width:100%;text-align:left;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.note{padding:12px 14px;border-radius:10px;margin-top:6px;background:var(--code)}
+.score{color:var(--pink);font-size:3rem;font-weight:800;line-height:1;margin:8px 0}
+.back{background:none;border:0;color:var(--accent);padding:0;font-weight:600;margin-bottom:10px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.fig{display:block;width:100%;height:auto;margin:0 0 16px;border-radius:10px;background:var(--code)}.fig .a{fill:var(--accent)}.fig .p{fill:var(--pink)}.fig .s{fill:var(--surface);stroke:var(--line)}.fig .t{fill:var(--ink);font:600 14px Manrope,system-ui,sans-serif}.fig .m{fill:var(--muted);font:500 12px Manrope,system-ui,sans-serif}.fig .w{fill:var(--accent-ink);font:800 15px Manrope,system-ui,sans-serif}.fig .l{stroke:var(--accent);stroke-width:2;fill:none}
+.fig .f{fill:var(--ink);font:800 22px "JetBrains Mono",ui-monospace,Consolas,monospace}.lesson ol{padding-left:22px;margin:0 0 14px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:10}
+.tmr{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 12px;background:var(--surface);border-bottom:2px solid var(--line)}.tmr b{font:500 1.2rem "JetBrains Mono",ui-monospace,Consolas,monospace;min-width:4.4ch;text-align:center}.tmr button{padding:6px 12px;font-size:.9rem}.tmr .lbl{color:var(--muted);font-size:.85rem}.tmr.low{border-bottom-color:var(--br)}.tmr.low b{color:var(--br)}
+.lesson h3{color:var(--br)}.ico{background:var(--brbg);color:var(--br)}.topic:hover{border-color:var(--br)}.note{background:var(--brbg);border-left:4px solid var(--br)}.card .tbl th{color:var(--br)}.chips .btn.ghost.on{border-color:var(--br);background:var(--brbg)}.score{color:var(--br)}.post b{color:var(--br)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.chips .btn{padding:8px 12px;font-size:.9rem}.btn.ghost.on{background:var(--code);border-color:var(--accent)}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}textarea{width:100%;min-height:84px;resize:vertical}
+.f{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.f input{flex:1;min-width:140px}
+.tbl{width:100%;border-collapse:collapse}.tbl td,.tbl th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}.tbl th{color:var(--muted);font-weight:600;font-size:.85rem}.tbl tr.me{background:var(--code)}
+.post{border-bottom:1px solid var(--line);padding:10px 0}.post small{color:var(--muted)}
+.warn{background:var(--badbg);color:var(--bad);border-radius:10px;padding:10px 12px;margin:10px 0}
+body{background:radial-gradient(900px 420px at 6% -8%,color-mix(in srgb,var(--pink) 24%,transparent),transparent 62%),radial-gradient(800px 420px at 100% 0%,color-mix(in srgb,var(--blue) 24%,transparent),transparent 62%),var(--bg);background-attachment:fixed}
+h1{background:linear-gradient(90deg,var(--blue),var(--accent),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;font-size:2.2rem}
+.hero{border-radius:20px;padding:16px 18px 6px;margin-bottom:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--blue) 16%,var(--surface)),color-mix(in srgb,var(--pink) 16%,var(--surface)));border:1px solid var(--line)}
+.card{border-radius:16px;box-shadow:0 10px 26px -14px color-mix(in srgb,var(--accent) 55%,transparent)}
+.topic{border-radius:16px;border-left:5px solid var(--accent);box-shadow:0 8px 20px -14px color-mix(in srgb,var(--accent) 60%,transparent);transition:transform .15s,box-shadow .15s}
+.topic:nth-of-type(3n+2){border-left-color:var(--pink)}.topic:nth-of-type(3n){border-left-color:var(--blue)}
+.topic:hover{transform:translateY(-2px);box-shadow:0 14px 26px -14px color-mix(in srgb,var(--accent) 70%,transparent)}
+.ico{background:linear-gradient(135deg,var(--blue),var(--accent),var(--pink));color:var(--accent-ink);border-radius:14px;width:46px;height:46px}
+.bar{height:14px;border-radius:10px}.bar i{border-radius:10px}
+.chips .btn{border-radius:999px}
+.btn{border-radius:12px;box-shadow:0 10px 20px -12px color-mix(in srgb,var(--accent) 85%,transparent);transition:transform .12s}.btn:hover:not(:disabled){transform:translateY(-1px)}.btn.ghost{box-shadow:none}
+.opt{border-radius:14px;transition:transform .12s,border-color .12s}.opt:hover:not(:disabled){transform:translateX(3px)}
+.opt.ok{animation:pop .3s}.opt.bad{animation:shake .3s}
+@keyframes pop{50%{transform:scale(1.02)}}@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+main>*{animation:rise .35s ease both}@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.score{font-size:3.6rem;background:linear-gradient(90deg,var(--accent),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tmr{border-radius:0 0 16px 16px;box-shadow:0 8px 18px -14px color-mix(in srgb,var(--accent) 70%,transparent)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.back,.btn.ghost{color:var(--acx)}h1,.score{background:linear-gradient(90deg,var(--acx),var(--br));-webkit-background-clip:text;background-clip:text;color:transparent}.fig .l{stroke:var(--acx)}:focus-visible{outline:3px solid var(--acx)}
+</style>
+</head>
+<body>
+<div id='tmr' class='tmr' role='timer'></div><main id="app"></main>
+<script>
+function figBits(){var b="01000001",w=[128,64,32,16,8,4,2,1],s="<svg class='fig' viewBox='0 0 640 160' role='img' aria-label='Один байт из восьми бит'>";for(var i=0;i<8;i++){var x=40+i*70,on=b[i]==="1";s+="<rect x='"+x+"' y='34' width='60' height='60' rx='8' class='"+(on?"a":"s")+"'/><text x='"+(x+30)+"' y='72' text-anchor='middle' class='"+(on?"w":"t")+"'>"+b[i]+"</text><text x='"+(x+30)+"' y='112' text-anchor='middle' class='m'>"+w[i]+"</text>"}return s+"<text x='320' y='22' text-anchor='middle' class='t'>1 байт = 8 бит</text><text x='320' y='144' text-anchor='middle' class='m'>01000001₂ = 64 + 1 = 65</text></svg>"}
+function figAlg(){return "<svg class='fig' viewBox='0 0 640 190' role='img' aria-label='Схема ветвления'><rect x='250' y='10' width='140' height='34' rx='17' class='a'/><text x='320' y='32' text-anchor='middle' class='w'>Начало</text><path class='l' d='M320 44V62'/><path class='p' d='M320 62L400 100L320 138L240 100Z'/><text x='320' y='105' text-anchor='middle' class='w'>условие?</text><path class='l' d='M240 100H150V124M400 100H490V124'/><rect x='80' y='124' width='140' height='44' rx='8' class='s'/><text x='150' y='151' text-anchor='middle' class='t'>действие А</text><rect x='420' y='124' width='140' height='44' rx='8' class='s'/><text x='490' y='151' text-anchor='middle' class='t'>действие Б</text><text x='190' y='92' class='m'>да</text><text x='435' y='92' class='m'>нет</text></svg>"}
+function figHw(){function b(x,y,w,t,c){return "<rect x='"+x+"' y='"+y+"' width='"+w+"' height='54' rx='10' class='"+c+"'/><text x='"+(x+w/2)+"' y='"+(y+32)+"' text-anchor='middle' class='"+(c==="s"?"t":"w")+"'>"+t+"</text>"}return "<svg class='fig' viewBox='0 0 640 170' role='img' aria-label='Схема устройства компьютера'>"+b(20,20,120,"Ввод","a")+b(250,20,140,"Процессор","p")+b(500,20,120,"Вывод","a")+b(20,100,120,"Накопитель","s")+b(250,100,140,"ОЗУ","s")+"<path class='l' d='M140 47H250M390 47H500M320 74V100M250 127H140'/><text x='80' y='92' text-anchor='middle' class='m'>клавиатура, мышь</text><text x='560' y='92' text-anchor='middle' class='m'>монитор, принтер</text></svg>"}
+function figNet(){function b(x,y,w,t,c){return "<rect x='"+x+"' y='"+y+"' width='"+w+"' height='54' rx='10' class='"+c+"'/><text x='"+(x+w/2)+"' y='"+(y+32)+"' text-anchor='middle' class='w'>"+t+"</text>"}return "<svg class='fig' viewBox='0 0 640 190' role='img' aria-label='Как открывается сайт'>"+b(255,8,130,"DNS","p")+b(20,120,130,"Браузер","a")+b(490,120,130,"Сервер","a")+"<path class='l' d='M60 120V35H255M255 50H110V120M150 140H490M490 160H150'/><text x='68' y='28' class='m'>1. где этот сайт?</text><text x='116' y='88' class='m'>2. IP-адрес</text><text x='320' y='134' text-anchor='middle' class='m'>3. запрос по HTTPS</text><text x='320' y='182' text-anchor='middle' class='m'>4. страница сайта</text></svg>"}
+function figProg(){return "<svg class='fig' viewBox='0 0 640 140' role='img' aria-label='Переменная и порядок действий'><text x='120' y='24' text-anchor='middle' class='t'>x = 5</text><text x='120' y='42' text-anchor='middle' class='m'>переменная: коробка с именем</text><rect x='70' y='54' width='100' height='64' rx='10' class='s'/><rect x='70' y='54' width='100' height='22' rx='6' class='a'/><text x='120' y='70' text-anchor='middle' class='w'>x</text><text x='120' y='106' text-anchor='middle' class='t' style='font-size:26px'>5</text><text x='440' y='24' text-anchor='middle' class='t'>print(2 + 3 * 2)</text><text x='440' y='42' text-anchor='middle' class='m'>сначала 3 * 2, потом + 2</text><rect x='350' y='54' width='180' height='64' rx='10' class='p'/><text x='440' y='96' text-anchor='middle' class='w' style='font-size:26px'>8</text></svg>"}
+var T=[
+{id:"bin",ico:"101",img:figBits(),title:"Информация и двоичная система",cs:"<ul><li>1 байт = 8 бит; 1 Кбайт = 1024 байта</li><li>Разряды: 128 · 64 · 32 · 16 · 8 · 4 · 2 · 1</li><li>1101₂ = 8 + 4 + 1 = 13</li><li>Из десятичной в двоичную: делить на 2, остатки записать снизу вверх</li></ul>",
+lesson:"<p>Компьютер хранит всё — текст, фото, звук — в виде нулей и единиц. Наименьшая единица информации — <b>бит</b> (0 или 1). Восемь бит образуют <b>байт</b>.</p><h3>Единицы измерения</h3><ul><li>1 байт = 8 бит</li><li>1 Кбайт = 1024 байта</li><li>1 Мбайт = 1024 Кбайта</li></ul><h3>Двоичная система</h3><p>В ней всего две цифры, а разряды — степени двойки: 1, 2, 4, 8, 16…</p><pre>1101₂ = 1·8 + 1·4 + 0·2 + 1·1 = 13</pre><p>Чтобы перевести десятичное число в двоичное, делите его на 2 и записывайте остатки снизу вверх.</p><pre>6 : 2 = 3 (остаток 0)\n3 : 2 = 1 (остаток 1)\n1 : 2 = 0 (остаток 1)\nОтвет: 110₂</pre>",
+q:[{t:"Сколько бит в одном байте?",o:["4","8","16","10"],a:1,e:"В байте 8 бит. Например, 01000001."},
+{t:"Чему равно двоичное число 101 в десятичной системе?",o:["3","6","5","7"],a:2,e:"1·4 + 0·2 + 1·1 = 5."},
+{t:"Как записывается число 6 в двоичной системе?",o:["101","111","011","110"],a:3,e:"6 = 4 + 2, поэтому 110: единицы стоят в разрядах четвёрок и двоек."}]},
+{id:"alg",ico:"if",img:figAlg(),title:"Алгоритмы",cs:"<ul><li>Свойства: дискретность, понятность, определённость, результативность</li><li>Структуры: линейная, ветвление, цикл</li><li>Ветвление: если … то … иначе</li><li>Цикл «повторить N раз» выполняется ровно N раз</li></ul>",
+lesson:"<p><b>Алгоритм</b> — точная последовательность действий, которая приводит к результату. Рецепт и инструкция по сборке мебели — тоже алгоритмы.</p><h3>Свойства алгоритма</h3><ul><li><b>Дискретность</b>: он разбит на отдельные шаги.</li><li><b>Понятность</b>: исполнитель знает, как выполнить каждый шаг.</li><li><b>Определённость</b>: шаги не допускают двух толкований.</li><li><b>Результативность</b>: алгоритм заканчивается и даёт ответ.</li></ul><h3>Три основные структуры</h3><ul><li><b>Линейная</b>: шаги идут строго друг за другом.</li><li><b>Ветвление</b>: «если условие, то делай одно, иначе другое».</li><li><b>Цикл</b>: часть шагов повторяется.</li></ul><pre>повторить 4 раза:\n  шаг вперёд\n  поворот направо</pre><p>Этот алгоритм рисует квадрат.</p>",
+q:[{t:"Какая структура алгоритма работает по схеме «если … то … иначе»?",o:["Цикл","Линейная","Ветвление","Рекурсия"],a:2,e:"Ветвление выбирает одно из двух действий в зависимости от условия."},
+{t:"Сколько раз выполнится тело цикла «повторить 4 раза»?",o:["3","4","5","1"],a:1,e:"Тело цикла выполняется ровно столько раз, сколько указано."},
+{t:"Что означает свойство алгоритма «дискретность»?",o:["Он разбит на отдельные шаги","Он всегда короткий","Он работает без ошибок","Он записан на бумаге"],a:0,e:"Дискретность: процесс делится на чёткие отдельные шаги."}]},
+{id:"hw",ico:"CPU",img:figHw(),title:"Устройство компьютера",cs:"<ul><li>Процессор выполняет команды и вычисления</li><li>ОЗУ быстрая, хранит данные запущенных программ и очищается при выключении</li><li>SSD и HDD хранят файлы постоянно</li><li>Ввод: клавиатура, мышь. Вывод: монитор, принтер</li><li>Системное ПО: ОС, драйверы. Прикладное: браузер, игры, редакторы</li></ul>",
+lesson:"<p>Компьютер состоит из <b>аппаратной части</b> (железо) и <b>программной части</b> (софт).</p><h3>Главные устройства</h3><ul><li><b>Процессор (CPU)</b> выполняет команды и вычисления.</li><li><b>Оперативная память (ОЗУ, RAM)</b> хранит данные работающих программ. После выключения питания она очищается.</li><li><b>Накопитель (SSD, HDD)</b> хранит файлы постоянно.</li><li><b>Устройства ввода</b>: клавиатура, мышь, микрофон. <b>Устройства вывода</b>: монитор, принтер, колонки.</li></ul><h3>Программы</h3><ul><li><b>Системное ПО</b>: операционная система (Windows, Linux, macOS), драйверы.</li><li><b>Прикладное ПО</b>: браузер, текстовый редактор, игры.</li></ul>",
+q:[{t:"Какое устройство выполняет вычисления и команды?",o:["Монитор","Процессор","Накопитель","Клавиатура"],a:1,e:"Центральный процессор — «мозг» компьютера."},
+{t:"Какая память теряет данные при выключении компьютера?",o:["SSD","HDD","Флеш-карта","ОЗУ"],a:3,e:"ОЗУ энергозависима, а накопители хранят данные без питания."},
+{t:"Что относится к системному программному обеспечению?",o:["Игра","Браузер","Операционная система","Текстовый редактор"],a:2,e:"Операционная система управляет устройствами и запускает остальные программы."}]},
+{id:"net",ico:"www",img:figNet(),title:"Сети и интернет",cs:"<ul><li>IP-адрес: уникальный адрес устройства в сети</li><li>Домен: имя сайта; DNS переводит его в IP-адрес</li><li>HTTP и HTTPS: протоколы передачи веб-страниц</li><li>Открытие сайта: браузер → DNS → сервер → страница</li></ul>",
+lesson:"<p><b>Компьютерная сеть</b> — это несколько устройств, которые обмениваются данными. <b>Интернет</b> — глобальная сеть, объединяющая множество сетей.</p><h3>Ключевые понятия</h3><ul><li><b>IP-адрес</b> — уникальный адрес устройства в сети, например <code>192.168.0.1</code>.</li><li><b>Домен</b> — понятное имя сайта, например <code>example.com</code>.</li><li><b>DNS</b> — служба, которая переводит домены в IP-адреса.</li><li><b>Протокол</b> — правила обмена данными. Веб-страницы передаются по <b>HTTP</b>, а в защищённом виде по <b>HTTPS</b>.</li><li><b>Браузер</b> — программа для просмотра сайтов.</li></ul><h3>Что происходит, когда вы открываете сайт</h3><p>Браузер спрашивает у DNS IP-адрес сервера, отправляет ему запрос по HTTPS и получает страницу в ответ.</p>",
+q:[{t:"Что такое IP-адрес?",o:["Пароль от Wi-Fi","Уникальный адрес устройства в сети","Название сайта","Тип файла"],a:1,e:"По IP-адресу данные находят нужное устройство."},
+{t:"Какой протокол используется для передачи веб-страниц?",o:["HTTP","SMTP","FTP","BIOS"],a:0,e:"HTTP (и его защищённая версия HTTPS) передаёт веб-страницы."},
+{t:"Что делает служба DNS?",o:["Шифрует файлы","Ускоряет процессор","Переводит доменные имена в IP-адреса","Удаляет вирусы"],a:2,e:"Люди запоминают имена, а компьютерам нужны числовые адреса. DNS их сопоставляет."}]},
+{id:"prog",ico:"</>",img:figProg(),title:"Основы программирования",cs:"<ul><li>Переменная: <code>x = 5</code></li><li>Сначала умножение, потом сложение: <code>2 + 3 * 2</code> даёт 8</li><li>Условие: <code>if … else …</code></li><li><code>for i in range(3)</code> повторяет 3 раза, <code>while</code> повторяет, пока условие истинно</li></ul>",
+lesson:"<p><b>Программа</b> — алгоритм, записанный на языке программирования. Здесь примеры на Python.</p><h3>Переменные</h3><p>Переменная — это имя, под которым хранится значение.</p><pre>age = 15\nname = \"Аня\"</pre><h3>Операции и вывод</h3><p>Умножение выполняется раньше сложения, как в математике.</p><pre>print(2 + 3 * 2)   # выведет 8</pre><h3>Условие</h3><pre>if age >= 18:\n    print(\"Взрослый\")\nelse:\n    print(\"Ещё нет\")</pre><h3>Циклы</h3><pre>for i in range(3):\n    print(i)      # 0, 1, 2\n\nwhile x &lt; 10:     # пока условие истинно\n    x = x + 1</pre>",
+q:[{t:"Что такое переменная в программировании?",o:["Ошибка в коде","Имя, под которым хранится значение","Тип монитора","Комментарий"],a:1,e:"Переменная хранит значение, к которому можно обратиться по имени."},
+{t:"Что выведет код print(2 + 3 * 2)?",o:["10","12","7","8"],a:3,e:"Сначала 3 * 2 = 6, затем 2 + 6 = 8."},
+{t:"Какой цикл повторяется, пока условие истинно?",o:["while","if","print","def"],a:0,e:"Цикл while проверяет условие перед каждым повторением."}]}
+];
+var P={};try{P=JSON.parse(localStorage.getItem("inf-progress")||"{}")}catch(e){P={}}
+function save(){try{localStorage.setItem("inf-progress",JSON.stringify(P))}catch(e){}}
+var S={v:"home",t:0,i:0,sel:null,sc:0,c:-1,L:[],wr:[],retry:false,tt:0,f:"",edit:false,msg:"",sj:"inf",fj:"mat"};
+var app=document.getElementById("app");
+function done(){return T.filter(function(t){return P[t.id]!==undefined}).length}
+function render(){
+ var h="";
+ if(S.v==="home"){
+  var sj=S.sj,vi=T.map(function(t,k){return k}).filter(function(k){return T[k].subj===sj}),d=vi.filter(function(k){return P[T[k].id]!==undefined}).length,pct=Math.round(d/(vi.length||1)*100);
+  h+="<div class='hero'><h1>Тесты по предметам</h1><p class='muted'>Учись, проверяй себя и расти в рейтинге.</p></div><div class='chips'>"+SJ.map(function(x){return "<button class='btn ghost"+(x.id===sj?" on":"")+"' data-a='subj' data-s='"+x.id+"'>"+({inf:"💻",rus:"✍️",mat:"➕",his:"🏛️",lit:"📖",eng:"🌍"})[x.id]+" "+x.n+"</button>"}).join("")+"</div><p class='muted'>Выберите тему, прочитайте урок и пройдите тест. Итог по предмету открывается, когда пройдены все его темы.</p>";
+  h+="<div class='bar' role='progressbar' aria-valuenow='"+pct+"' aria-valuemin='0' aria-valuemax='100'><i style='width:"+pct+"%'></i></div>";
+  vi.forEach(function(k){var t=T[k],s=P[t.id];
+   h+="<button class='topic' data-a='open' data-k='"+k+"'><span class='ico'>"+t.ico.replace(/</g,"&lt;")+"</span><span><b>"+t.title+"</b><small>"+t.q.length+" вопр.</small></span><span class='badge"+(s===t.q.length?" done":"")+"'>"+(s===undefined?"не пройден":s+" из "+t.q.length)+"</span></button>"});
+  h+="<div class='row'><button class='btn ghost' data-a='cheat' data-k='-1'>Шпаргалки</button><button class='btn ghost' data-a='tips'>Советы</button><button class='btn ghost' data-a='folder'>Формулы и задачи</button><button class='btn ghost' data-a='rating'>Рейтинг классов</button><button class='btn ghost' data-a='talk'>Обсуждения</button>"+(D.canEdit?"<button class='btn ghost' data-a='teach'>Для учителя</button>":"")+"<button class='btn' data-a='final'"+(d<vi.length?" disabled":"")+">Итоговый результат</button>"+(d?"<button class='btn ghost' data-a='reset'>Сбросить прогресс</button>":"")+"</div>";
+ }
+ else if(S.v==="lesson"){var t=T[S.t];
+  h+="<button class='back' data-a='home'>← К темам</button><div class='card lesson'><h2>"+t.title+"</h2>"+(t.img||"")+t.lesson+"</div><div class='row'><button class='btn' data-a='start'>Пройти тест</button><button class='btn ghost' data-a='cheat' data-k='"+S.t+"'>Шпаргалка</button></div>";
+ }
+ else if(S.v==="quiz"){var t=T[S.t],q=t.q[S.L[S.i]];
+  h+="<button class='back' data-a='home'>← К темам</button><p class='muted'>"+t.title+" · "+(S.retry?"работа над ошибками, ":"")+"вопрос "+(S.i+1)+" из "+S.L.length+"</p><div class='card'><h2>"+q.t+"</h2>";
+  q.o.forEach(function(o,k){var c="opt",dis="";
+   if(S.sel!==null){dis=" disabled";if(k===q.a)c+=" ok";else if(k===S.sel)c+=" bad"}
+   h+="<button class='"+c+"' data-a='ans' data-k='"+k+"'"+dis+">"+o+"</button>"});
+  if(S.sel!==null){h+="<div class='note'><b>"+(S.sel===q.a?"Верно.":"Неверно.")+"</b> "+q.e+"</div><div class='row'><button class='btn' data-a='next'>"+(S.i+1<S.L.length?"Дальше":"Показать результат")+"</button></div>"}
+  h+="</div>";
+ }
+ else if(S.v==="result"){var t=T[S.t],n=S.L.length;
+  var msg=S.sc===n?"Отлично, тема усвоена.":S.sc>=n*0.6?"Хороший результат. Перечитайте урок, чтобы закрепить.":"Стоит перечитать урок и попробовать ещё раз.";
+  h+="<div class='card'><h2>"+t.title+"</h2><div class='score'>"+S.sc+" из "+n+"</div><p>"+msg+"</p><div class='row'><button class='btn' data-a='home'>К темам</button><button class='btn ghost' data-a='open' data-k='"+S.t+"'>Перечитать урок</button><button class='btn ghost' data-a='start'>Пройти заново</button></div></div>";
+  if(S.wr.length){h+="<h2 style='margin-top:24px'>Работа над ошибками</h2>";S.wr.forEach(function(w){var q=t.q[w.qi];h+="<div class='card' style='margin-bottom:10px'><p><b>"+q.t+"</b></p><div class='opt bad' style='cursor:default'>Ваш ответ: "+q.o[w.ch]+"</div><div class='opt ok' style='cursor:default'>Верный ответ: "+q.o[q.a]+"</div><div class='note'>"+q.e+"</div></div>"});h+="<div class='row'><button class='btn' data-a='retry'>Повторить только ошибки</button></div>"}
+  else h+="<p class='muted' style='margin-top:14px'>Ошибок нет.</p>";
+ }
+ else if(S.v==="tips"){
+ h+="<button class='back' data-a='home'>← К темам</button><h1>Советы для запоминания</h1><p class='muted'>Короткие приёмы, которые помогают учиться быстрее и помнить дольше.</p><div class='card lesson'><ol>"+TIPS.map(function(x){return "<li><b>"+x[0]+"</b> "+x[1]+"</li>"}).join("")+"</ol></div><div class='row'><button class='btn' data-a='tstart'>Запустить таймер на 30 минут</button></div>";
+}
+ else if(S.v==="folder"){
+ h+="<button class='back' data-a='home'>← К темам</button><h1>Формулы и задачи</h1><p class='muted'>Папка с картинками: формулы, схемы и разборы задач по шагам.</p><div class='chips'>"+SJ.map(function(x){return "<button class='btn ghost"+(x.id===S.fj?" on":"")+"' data-a='fsubj' data-s='"+x.id+"'>"+x.n+"</button>"}).join("")+"</div>";
+ F.filter(function(f){return f.s===S.fj}).forEach(function(f){h+="<div class='card lesson' style='margin-bottom:14px'><h2>"+f.t+"</h2>"+f.img+"<h3>Задача</h3><p>"+f.q+"</p><h3>Как решать</h3><ol>"+f.st.map(function(x){return "<li>"+x+"</li>"}).join("")+"</ol><div class='note'><b>Ответ:</b> "+f.a+"</div></div>"});
+}
+ else if(S.v==="teach"){
+ h+="<button class='back' data-a='home'>← К темам</button><h1>Для учителя</h1><p class='muted'>Добавьте пройденную тему: урок, шпаргалку и вопросы теста. Ученики увидят её в списке выбранного предмета.</p>";
+ if(!D.canEdit)h+="<div class='warn'>Добавлять темы могут только редакторы страницы.</div>";
+ else h+=teachForm()+"<h2 style='margin-top:22px'>Добавленные темы</h2><div id='live'></div>";
+}
+ else if(S.v==="rating"){
+ h+="<button class='back' data-a='home'>← К темам</button><h1>Рейтинг по классам</h1><p class='muted'>Максимум баллов: "+MAXP+". Чтобы попасть в рейтинг, укажите класс и пройдите хотя бы один тест.</p>"+profBar()+"<div id='live'></div>";
+}
+ else if(S.v==="talk"){
+ h+="<button class='back' data-a='home'>← К темам</button><h1>Обсуждения</h1><p class='muted'>Выберите тему, задайте вопрос или помогите другим.</p><div class='chips'>";
+ T.forEach(function(t,k){h+="<button class='btn ghost"+(k===S.tt?" on":"")+"' data-a='ttopic' data-k='"+k+"'>"+t.title+"</button>"});
+ h+="</div>"+profBar()+(Pf&&!S.edit?"<textarea id='pt' maxlength='500' placeholder='Ваш вопрос или ответ (до 500 символов)' aria-label='Сообщение'></textarea><div class='row' style='margin-top:8px'><button class='btn' data-a='post'>Отправить</button></div>":"")+"<div id='live' style='margin-top:14px'></div>";
+}
+ else if(S.v==="cheat"){
+ h+="<button class='back' data-a='home'>← К темам</button><h1>Шпаргалки</h1><p class='muted'>Всё главное по теме в нескольких строках.</p>";
+ T.forEach(function(t,k){if(S.c>=0&&S.c!==k)return;if(S.c<0&&t.subj!==S.sj)return;
+  h+="<div class='card lesson' style='margin-bottom:12px'><h2>"+t.title+"</h2>"+t.cs+"<div class='row' style='margin-top:6px'><button class='btn ghost' data-a='open' data-k='"+k+"'>Урок</button><button class='btn ghost' data-a='start2' data-k='"+k+"'>Тест</button></div></div>"});
+ if(S.c>=0)h+="<div class='row'><button class='btn ghost' data-a='cheat' data-k='-1'>Все шпаргалки</button></div>";
+}
+ else if(S.v==="final"){
+  var tot=0,max=0;h+="<button class='back' data-a='home'>← К темам</button><h1>Итог курса</h1>";
+  T.forEach(function(t){if(t.subj!==S.sj)return;var s=P[t.id]||0;tot+=s;max+=t.q.length});
+  var p=Math.round(tot/max*100);
+  h+="<div class='score'>"+tot+" из "+max+"</div><p class='muted'>Правильных ответов: "+p+"%</p><div class='card'>";
+  T.forEach(function(t){if(t.subj!==S.sj)return;var s=P[t.id]||0;h+="<p style='display:flex;justify-content:space-between;gap:12px;margin:0 0 8px'><span>"+t.title+"</span><b>"+s+" из "+t.q.length+"</b></p>"});
+  h+="</div><p style='margin-top:14px'>"+(p>=85?"Вы отлично знаете основы информатики.":p>=60?"Хорошая база. Повторите темы с низким результатом.":"Базу нужно подтянуть. Вернитесь к урокам и пройдите тесты ещё раз.")+"</p>";
+  var weak=T.map(function(t,k){return[t,k]}).filter(function(x){return x[0].subj===S.sj&&(P[x[0].id]||0)<x[0].q.length});
+  if(weak.length){h+="<h3>Что повторить</h3>";weak.forEach(function(x){h+="<button class='topic' data-a='open' data-k='"+x[1]+"'><b>"+x[0].title+"</b><span class='badge'>"+(P[x[0].id]||0)+" из "+x[0].q.length+"</span></button>"})}
+ }
+ app.innerHTML=h;window.scrollTo(0,0);refreshLive();
+}
+var SJ=[{id:'inf',n:'Информатика'},{id:'rus',n:'Русский язык'},{id:'mat',n:'Математика'},{id:'his',n:'История'},{id:'lit',n:'Литература'},{id:'eng',n:'Английский'}];
+function Q(t,o,a,e){return{t:t,o:o,a:a,e:e}}
+function Tp(id,subj,ico,title,lesson,cs,q){return{id:id,subj:subj,ico:ico,title:title,lesson:lesson,cs:cs,q:q,img:''}}
+T=T.concat([
+Tp('rus1','rus','Аа','Части речи','<p>Слова делятся на <b>самостоятельные</b> и <b>служебные</b> части речи.</p><ul><li>Самостоятельные: существительное (кто? что?), прилагательное (какой?), глагол (что делать?), числительное (сколько?), местоимение, наречие (как? где? когда?).</li><li>Служебные: предлог, союз, частица. Они не отвечают на вопросы и не бывают членами предложения.</li></ul>','<ul><li>Существительное: кто? что?</li><li>Глагол: что делать? что сделать?</li><li>Наречие: как? где? когда?</li><li>Служебные: предлог, союз, частица</li></ul>',[Q('Какая часть речи отвечает на вопрос «что делать?»',['Существительное','Глагол','Прилагательное','Наречие'],1,'Глагол обозначает действие и отвечает на вопросы «что делать?» и «что сделать?».'),Q('Что относится к служебным частям речи?',['Глагол','Числительное','Предлог','Местоимение'],2,'Предлог, союз и частица служебные: они связывают слова и не отвечают на вопросы.'),Q('К какой части речи относится слово «быстро» в предложении «Он быстро бежит»?',['Прилагательное','Наречие','Существительное','Союз'],1,'«Быстро» отвечает на вопрос «как?» и является наречием.')]),
+Tp('rus2','rus','ться','-ТСЯ и -ТЬСЯ в глаголах','<p>Чтобы выбрать окончание, задайте глаголу вопрос.</p><ul><li>«Что делать?» или «что сделать?»: пишем <b>-ться</b> (учиться, смеяться).</li><li>«Что делает?» или «что сделает?»: пишем <b>-тся</b> (учится, смеётся).</li></ul><p>В слове -ться есть мягкий знак, потому что в вопросе он тоже есть: «делать?».</p>','<ul><li>Что делать? → -ться</li><li>Что делает? → -тся</li><li>Мягкий знак в вопросе = мягкий знак в слове</li></ul>',[Q('Какой вопрос подсказывает написание -ТСЯ?',['Что делать?','Что делает?','Кто?','Какой?'],1,'Если глагол отвечает на «что делает?», мягкого знака нет.'),Q('Как правильно: «Ему нужно учи...ся»?',['учиться','учится','учеться','учитса'],0,'Глагол отвечает на вопрос «что делать?», поэтому пишем -ться.'),Q('В каком предложении нужно написать -ТСЯ?',['Пора возвраща...ся','Он возвраща...ся домой','Хочу научи...ся','Надо стара...ся'],1,'«Он (что делает?) возвращается», поэтому -тся.')]),
+Tp('mat1','mat','½','Дроби','<p>У дроби есть <b>числитель</b> (сверху) и <b>знаменатель</b> (снизу).</p><ul><li>Дроби с одинаковым знаменателем складывают по числителям: 1/5 + 2/5 = 3/5.</li><li>Чтобы сократить дробь, делят числитель и знаменатель на общий делитель: 6/8 = 3/4.</li><li>Из дробей с одинаковым числителем больше та, у которой знаменатель меньше.</li></ul>','<ul><li>1/4 + 2/4 = 3/4</li><li>Сокращение: делим верх и низ на одно число</li><li>Одинаковый числитель: чем меньше знаменатель, тем больше дробь</li></ul>',[Q('Чему равна сумма 1/4 + 2/4?',['3/8','3/4','2/4','1/2'],1,'Знаменатель не меняется, числители складываются: 1 + 2 = 3.'),Q('Сократите дробь 6/8.',['2/3','3/4','1/2','6/4'],1,'Делим числитель и знаменатель на 2: 6/8 = 3/4.'),Q('Какая из дробей больше?',['2/5','2/3','2/7','2/9'],1,'При одинаковом числителе больше дробь с меньшим знаменателем: 2/3.')]),
+Tp('mat2','mat','x=','Уравнения и проценты','<p><b>Уравнение</b> содержит неизвестное число, которое нужно найти.</p><ul><li>x + 7 = 15, значит x = 15 − 7 = 8.</li><li>2x = 18, значит x = 18 : 2 = 9.</li></ul><p><b>Процент</b> — это сотая часть числа. 10% числа — его десятая часть: нужно разделить число на 10.</p>','<ul><li>Слагаемое: из суммы вычесть известное</li><li>Множитель: произведение разделить на известный</li><li>1% = число : 100, 10% = число : 10</li></ul>',[Q('Решите уравнение x + 7 = 15.',['7','8','22','9'],1,'x = 15 − 7 = 8.'),Q('Решите уравнение 2x = 18.',['36','16','9','20'],2,'x = 18 : 2 = 9.'),Q('Чему равны 10% от числа 250?',['2,5','25','50','100'],1,'10% — десятая часть: 250 : 10 = 25.')]),
+Tp('his1','his','BC','Древний мир','<p>Три великие цивилизации древности:</p><ul><li><b>Древний Египет</b> на реке Нил: фараоны, пирамиды, иероглифы.</li><li><b>Древняя Греция</b>: города-государства, демократия в Афинах, Олимпийские игры.</li><li><b>Древний Рим</b>: сначала республика, затем империя со столицей в Риме.</li></ul>','<ul><li>Египет: Нил, фараоны, пирамиды</li><li>Греция: Афины, Олимпийские игры</li><li>Рим: республика, затем империя</li></ul>',[Q('В какой стране строили пирамиды для фараонов?',['Греция','Египет','Рим','Китай'],1,'Пирамиды были гробницами фараонов Древнего Египта.'),Q('Где зародились Олимпийские игры?',['В Древнем Риме','В Древнем Египте','В Древней Греции','В Древнем Китае'],2,'Первые Олимпийские игры проводились в Олимпии, в Древней Греции.'),Q('Какой город был столицей Римской империи?',['Афины','Рим','Мемфис','Спарта'],1,'Столицей Римской империи был город Рим.')]),
+Tp('his2','his','988','Русь и Россия','<p>Важные даты:</p><ul><li><b>988 год</b>: Крещение Руси при князе Владимире.</li><li><b>1380 год</b>: Куликовская битва. Русские войска под командованием Дмитрия Донского победили войско Мамая.</li><li><b>1812 год</b>: Отечественная война с армией Наполеона.</li></ul>','<ul><li>988: Крещение Руси</li><li>1380: Куликовская битва, Дмитрий Донской</li><li>1812: война с Наполеоном</li></ul>',[Q('В каком году произошло Крещение Руси?',['862','988','1380','1612'],1,'Русь крестили в 988 году при князе Владимире.'),Q('Кто возглавил русские войска в Куликовской битве 1380 года?',['Иван Грозный','Пётр I','Дмитрий Донской','Александр Невский'],2,'Русскими войсками командовал князь Дмитрий Донской.'),Q('С армией какого полководца воевала Россия в 1812 году?',['Карла XII','Наполеона','Чингисхана','Батыя'],1,'Это была Отечественная война с французской армией Наполеона.')]),
+Tp('lit1','lit','эп','Средства выразительности','<p>Писатели используют особые приёмы, чтобы речь стала образной.</p><ul><li><b>Эпитет</b> — образное определение: «золотая осень».</li><li><b>Сравнение</b> — сопоставление предметов: «белый, как снег».</li><li><b>Метафора</b> — скрытое сравнение: «золотые руки».</li><li><b>Олицетворение</b> — предмету приписаны свойства живого: «ветер поёт».</li></ul>','<ul><li>Эпитет: образное определение</li><li>Метафора: скрытое сравнение</li><li>Олицетворение: неживое как живое</li><li>Рифма: созвучие концов строк</li></ul>',[Q('Что такое эпитет?',['Сравнение со словом «как»','Образное определение','Повторение звуков','Рассказ о жизни автора'],1,'Эпитет — красочное определение, например «золотая осень».'),Q('Что такое метафора?',['Скрытое сравнение','Конец стихотворения','Главный герой','Описание природы'],0,'Метафора переносит свойства одного предмета на другой без слов «как» и «словно».'),Q('Что называют рифмой?',['Размер стиха','Созвучие окончаний строк','Название поэмы','Роль героя'],1,'Рифма — созвучие концов стихотворных строк.')]),
+Tp('lit2','lit','АС','Русские писатели и их книги','<p>Классические произведения, которые изучают в школе:</p><ul><li>А. С. Пушкин: роман в стихах «Евгений Онегин».</li><li>Н. В. Гоголь: поэма «Мёртвые души», комедия «Ревизор».</li><li>Л. Н. Толстой: роман «Война и мир».</li><li>Ф. М. Достоевский: роман «Преступление и наказание».</li></ul>','<ul><li>Пушкин: «Евгений Онегин»</li><li>Гоголь: «Мёртвые души»</li><li>Толстой: «Война и мир»</li><li>Достоевский: «Преступление и наказание»</li></ul>',[Q('Кто автор романа в стихах «Евгений Онегин»?',['Лермонтов','Пушкин','Гоголь','Тургенев'],1,'«Евгения Онегина» написал Александр Сергеевич Пушкин.'),Q('Кто написал поэму «Мёртвые души»?',['Гоголь','Толстой','Чехов','Достоевский'],0,'«Мёртвые души» — произведение Николая Васильевича Гоголя.'),Q('Кто автор романа «Война и мир»?',['Достоевский','Тургенев','Толстой','Пушкин'],2,'Роман «Война и мир» написал Лев Николаевич Толстой.')]),
+Tp('eng1','eng','S','Present Simple','<p>Present Simple описывает привычки и факты.</p><ul><li>I, you, we, they + глагол: <b>I play</b>. С he, she, it добавляем -s: <b>She plays</b>.</li><li>Отрицание: <b>don’t</b> или <b>doesn’t</b> + глагол: They don’t like tea.</li><li>Вопрос: <b>Do</b> или <b>Does</b> + подлежащее + глагол: Does he like pizza?</li></ul>','<ul><li>He/she/it + глагол с -s</li><li>Не: don’t / doesn’t + глагол без -s</li><li>Вопрос: Do / Does + подлежащее + глагол</li></ul>',[Q('Choose the correct form: She ___ to school every day.',['go','goes','going','gone'],1,'С she глагол получает окончание -es: goes.'),Q('Which question is correct?',['Does he likes pizza?','Do he like pizza?','Does he like pizza?','He does like pizza?'],2,'После does глагол стоит без -s: Does he like pizza?'),Q('Как сказать по-английски «Они не любят чай»?',['They doesn’t like tea.','They don’t like tea.','They not like tea.','They don’t likes tea.'],1,'С they используем don’t, глагол без окончания.')]),
+Tp('eng2','eng','a/an','Артикли и глагол to be','<p><b>Артикль</b> стоит перед существительным: <b>a</b> перед согласным звуком (a book), <b>an</b> перед гласным (an apple), <b>the</b> для конкретного предмета (the book on the table).</p><p>Глагол <b>to be</b>: I <b>am</b>, he/she/it <b>is</b>, we/you/they <b>are</b>.</p>','<ul><li>a book, an apple, the sun</li><li>I am, he is, she is, it is</li><li>we are, you are, they are</li></ul>',[Q('I have ___ apple.',['a','an','the','—'],1,'Слово apple начинается с гласного звука, поэтому an.'),Q('She ___ a teacher.',['am','are','is','be'],2,'С she используется is.'),Q('They ___ happy.',['is','am','are','be'],2,'С they используется are.')])
+]);
+var X={
+bin:[Q('Сколько байт в 1 Кбайт?',['100','512','1024','8'],2,'В 1 Кбайт ровно 1024 байта.'),Q('Чему равно двоичное число 1101 в десятичной системе?',['11','12','13','15'],2,'8 + 4 + 0 + 1 = 13.')],
+alg:[Q('Как называется алгоритм, в котором шаги выполняются строго по порядку?',['Циклический','Линейный','Ветвящийся','Рекурсивный'],1,'В линейном алгоритме нет условий и повторов.'),Q('Какое свойство означает, что алгоритм заканчивается и даёт результат?',['Результативность','Дискретность','Понятность','Длина'],0,'За конечное число шагов мы получаем ответ: это результативность.')],
+hw:[Q('Какое устройство относится к устройствам вывода?',['Мышь','Микрофон','Принтер','Клавиатура'],2,'Принтер выводит информацию на бумагу.'),Q('Где постоянно хранятся файлы?',['В процессоре','В ОЗУ','На SSD или HDD','В мониторе'],2,'Накопители сохраняют данные без питания.')],
+net:[Q('Как называется программа для просмотра сайтов?',['Драйвер','Браузер','Сервер','Роутер'],1,'Браузер запрашивает страницы и показывает их.'),Q('Что означает буква S в протоколе HTTPS?',['Быстрый','Защищённый','Простой','Серверный'],1,'S от secure: соединение защищено шифрованием.')],
+prog:[Q('Какой знак в Python присваивает значение переменной?',['==','=','=>','::'],1,'Одиночный знак = записывает значение в переменную.'),Q('Сколько раз выполнится цикл for i in range(3)?',['2','3','4','1'],1,'range(3) даёт значения 0, 1, 2: три повтора.')],
+rus1:[Q('К какой части речи относится слово «красивый»?',['Существительное','Прилагательное','Глагол','Предлог'],1,'«Красивый» отвечает на вопрос «какой?» и является прилагательным.'),Q('Какая часть речи отвечает на вопросы «кто?» и «что?»?',['Существительное','Наречие','Союз','Глагол'],0,'Существительное называет предмет и отвечает на «кто?» и «что?».')],
+rus2:[Q('Выберите верное написание.',['Хочу научится','Хочу научиться','Оба верны','Оба неверны'],1,'Вопрос «что сделать?», поэтому -ться.'),Q('Выберите верное написание.',['Он смеёться','Он смеётся','Он смеёца','Он смеётця'],1,'«Что делает?» — смеётся, мягкого знака нет.')],
+mat1:[Q('Чему равна сумма 2/7 + 3/7?',['5/14','5/7','6/7','1/7'],1,'Числители складываем: 2 + 3 = 5, знаменатель 7.'),Q('Сократите дробь 10/15.',['2/3','1/3','5/10','10/5'],0,'Делим верх и низ на 5: 10/15 = 2/3.')],
+mat2:[Q('Решите уравнение x − 4 = 9.',['5','13','36','−5'],1,'x = 9 + 4 = 13.'),Q('Чему равны 50% от числа 80?',['20','40','50','160'],1,'50% — половина: 80 : 2 = 40.')],
+his1:[Q('Как называли правителей Древнего Египта?',['Консулы','Фараоны','Цари Спарты','Императоры'],1,'Правителя Египта называли фараоном.'),Q('Какая река была основой жизни Древнего Египта?',['Тигр','Нил','Волга','Дунай'],1,'Земледелие египтян держалось на разливах Нила.')],
+his2:[Q('Какой князь крестил Русь?',['Владимир','Ярослав Мудрый','Иван III','Олег'],0,'Русь крестил князь Владимир.'),Q('Как называется война России с Наполеоном 1812 года?',['Северная','Отечественная','Крымская','Столетняя'],1,'Её называют Отечественной войной 1812 года.')],
+lit1:[Q('Как называется выражение «золотая осень»?',['Олицетворение','Эпитет','Рифма','Гипербола'],1,'«Золотая» — образное определение, эпитет.'),Q('Что такое олицетворение?',['Наделение предметов свойствами живых существ','Повторение звуков','Краткий пересказ','Название книги'],0,'Например, «ветер поёт».')],
+lit2:[Q('Кто автор романа «Преступление и наказание»?',['Достоевский','Тургенев','Гоголь','Чехов'],0,'Автор — Фёдор Михайлович Достоевский.'),Q('Кто написал комедию «Ревизор»?',['Грибоедов','Гоголь','Пушкин','Островский'],1,'«Ревизор» — комедия Николая Гоголя.')],
+eng1:[Q('Choose the correct sentence.',['He don’t play tennis.','He doesn’t play tennis.','He doesn’t plays tennis.','He not plays tennis.'],1,'После doesn’t глагол стоит без -s.'),Q('Complete: We ___ football on Sundays.',['plays','play','playing','is play'],1,'С we глагол без окончания: play.')],
+eng2:[Q('Choose the article: She is ___ engineer.',['a','an','the','—'],1,'Слово engineer начинается с гласного звука, поэтому an.'),Q('Complete: I ___ a student.',['is','are','am','be'],2,'С I используется am.')]
+};
+T.forEach(function(t){if(X[t.id])t.q=t.q.concat(X[t.id])});
+T.forEach(function(t){t.subj=t.subj||'inf'});
+function sv(h,body,label){return "<svg class='fig' viewBox='0 0 640 "+h+"' role='img' aria-label='"+label+"'>"+body+"</svg>"}
+function tx(x,y,s,c,a){return "<text x='"+x+"' y='"+y+"' text-anchor='"+(a||"middle")+"' class='"+(c||"t")+"'>"+s+"</text>"}
+function bx(x,y,w,h,c){return "<rect x='"+x+"' y='"+y+"' width='"+w+"' height='"+h+"' rx='10' class='"+c+"'/>"}
+function figF(a,b,c){return sv(c?150:120,bx(20,12,600,c?126:96,"s")+tx(320,58,a,"f")+tx(320,86,b,"m")+(c?tx(320,114,c,"m"):""),"Формула")}
+function figFlow(q,a1,a2,t1,t2){return sv(170,bx(190,8,260,40,"a")+tx(320,34,q,"w")+"<path class='l' d='M270 48V84H130V104M370 48V84H510V104'/>"+bx(40,104,180,50,"s")+tx(130,126,t1,"m")+tx(130,146,a1,"t")+bx(420,104,180,50,"s")+tx(510,126,t2,"m")+tx(510,146,a2,"t"),"Схема выбора")}
+function figDiv(){var r=[["13 : 2 = 6","1"],["6 : 2 = 3","0"],["3 : 2 = 1","1"],["1 : 2 = 0","1"]],b="";r.forEach(function(x,i){var y=14+i*38;b+=tx(60,y+24,x[0],"f","start")+tx(330,y+23,"остаток","m","start")+bx(430,y+4,44,30,"p")+tx(452,y+25,x[1],"w")});return sv(210,b+tx(320,196,"Остатки снизу вверх: 1101₂ = 13","t"),"Перевод 13 в двоичную систему")}
+function figPyth(){return sv(190,"<polygon points='140,20 140,150 400,150' class='s'/><path class='l' d='M140 20V150H400Z M140 128H162V150'/>"+tx(124,92,"a","t")+tx(270,174,"b","t")+tx(292,78,"c","t")+tx(520,76,"c² = a² + b²","f")+tx(520,104,"c — гипотенуза","m"),"Прямоугольный треугольник")}
+function figRect(){return sv(170,"<rect x='60' y='24' width='240' height='110' rx='4' class='s'/><rect x='60' y='24' width='240' height='110' rx='4' class='l'/>"+tx(180,158,"a = 5","t")+tx(40,84,"b=3","t")+tx(470,64,"S = a · b","f")+tx(470,102,"P = 2 · (a + b)","f"),"Прямоугольник")}
+function figTime(){var d=[[106,"988","Крещение Руси"],[310,"1380","Куликовская битва"],[534,"1812","Отечественная война"]],b="<path class='l' d='M40 80H600'/>"+tx(600,66,"время →","m","end");d.forEach(function(x){b+="<circle cx='"+x[0]+"' cy='80' r='9' class='p'/>"+tx(x[0],54,x[1],"f")+tx(x[0],118,x[2],"t")});return sv(150,b,"Лента времени")}
+function figPS(){var r=[["+","She plays tennis."],["−","She doesn’t play tennis."],["?","Does she play tennis?"]],b="";r.forEach(function(x,i){var y=14+i*44;b+=bx(40,y,60,36,"a")+tx(70,y+25,x[0],"w")+bx(110,y,490,36,"s")+tx(130,y+24,x[1],"t","start")});return sv(150,b,"Три формы Present Simple")}
+var F=[
+{s:'inf',t:'Перевод числа в двоичную систему',img:figDiv(),q:'Переведите число 13 в двоичную систему.',st:['Делите число на 2 и запишите остаток каждого деления.','Продолжайте делить частное, пока не получится 0.','Прочитайте остатки снизу вверх.'],a:'13 = 1101₂'},
+{s:'inf',t:'Информационный объём текста',img:figF('V = K · i','V — объём, K — число символов, i — бит на символ','1 байт = 8 бит'),q:'В тексте 200 символов, каждый символ занимает 8 бит. Каков объём текста в байтах?',st:['Запишите формулу: V = K · i.','Подставьте: V = 200 · 8 = 1600 бит.','Переведите в байты: 1600 : 8 = 200.'],a:'200 байт'},
+{s:'mat',t:'Теорема Пифагора',img:figPyth(),q:'Катеты прямоугольного треугольника равны 3 и 4. Найдите гипотенузу.',st:['Запишите формулу: c² = a² + b².','Подставьте: c² = 9 + 16 = 25.','Извлеките корень: c = 5.'],a:'c = 5'},
+{s:'mat',t:'Площадь и периметр прямоугольника',img:figRect(),q:'Стороны прямоугольника равны 5 и 3. Найдите площадь и периметр.',st:['Площадь: S = a · b = 5 · 3 = 15.','Периметр: P = 2 · (a + b) = 2 · 8 = 16.'],a:'S = 15, P = 16'},
+{s:'mat',t:'Процент от числа',img:figF('часть = число · p : 100','p — число процентов','10% = число : 10, 50% = число : 2'),q:'Найдите 15% от числа 200.',st:['Запишите выражение: 200 · 15 : 100.','Посчитайте: 200 : 100 = 2, затем 2 · 15 = 30.'],a:'30'},
+{s:'rus',t:'Как выбрать -ТСЯ или -ТЬСЯ',img:figFlow('Задай вопрос к глаголу','-ться','-тся','что делать?','что делает?'),q:'Напишите правильно: «Он учи...ся в школе».',st:['Задайте вопрос: что делает? (учится).','В вопросе «что делает?» нет мягкого знака.','Значит, в глаголе пишем -тся.'],a:'учится'},
+{s:'rus',t:'Безударная гласная в корне',img:figF('в…да → воды','Измени слово так, чтобы гласная стала ударной','гора → горы, трава → травы'),q:'Какую букву вставить: в...да?',st:['Подберите форму, где гласная под ударением: воды.','Ударная гласная в проверочном слове: о.','Напишите ту же букву: вода.'],a:'вода'},
+{s:'his',t:'Лента времени',img:figTime(),q:'Расставьте события по порядку: Куликовская битва, Крещение Руси, Отечественная война.',st:['Выпишите годы: 1380, 988, 1812.','Расположите числа по возрастанию.','Подпишите события к годам.'],a:'Крещение Руси (988), Куликовская битва (1380), Отечественная война (1812)'},
+{s:'his',t:'Как определить век',img:figF('век = (год − 1) : 100 + 1','Остаток отбрасываем','Римскими цифрами: X, XIV, XIX'),q:'В каком веке произошло Крещение Руси (988 год)?',st:['Вычтите 1: 988 − 1 = 987.','Разделите на 100 и отбросьте остаток: 9.','Прибавьте 1: 9 + 1 = 10.'],a:'X век'},
+{s:'lit',t:'Как найти эпитет',img:figFlow('Есть образное определение?','эпитет','не эпитет','да: «золотая осень»','нет: «осень»'),q:'Найдите эпитеты: «Над тихой рекой плыл багровый закат».',st:['Выпишите слова-определения: тихой, багровый.','Проверьте, описывают ли они предмет образно.','Оба слова создают образ, значит это эпитеты.'],a:'«тихой» и «багровый»'},
+{s:'eng',t:'Present Simple: три формы',img:figPS(),q:'Поставьте предложение в отрицание: She plays tennis.',st:['Подлежащее she, значит нужен doesn’t.','Глагол возвращается в начальную форму: play.','Соберите: She doesn’t play tennis.'],a:'She doesn’t play tennis.'},
+{s:'eng',t:'Артикль a или an',img:figFlow('Слово начинается с…','an','a','гласного звука','согласного звука'),q:'Вставьте артикль: ___ umbrella.',st:['Произнесите слово в уме: «амбрелла», первый звук гласный.','Перед гласным звуком ставим an.'],a:'an umbrella'}
+];
+var BASE=T.slice();
+function paras(s){return String(s).split(/\n\s*\n/).map(function(p){return '<p>'+esc(p).replace(/\n/g,'<br>')+'</p>'}).join('')}
+function lines(s){var a=String(s).split(/\n/).map(function(x){return x.trim()}).filter(Boolean);return a.length?'<ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'<p>Шпаргалка не добавлена.</p>'}
+function rebuildT(){T=BASE.concat(D.topics.map(function(d){return{id:'c_'+d._id,ico:'★',subj:d.subj||'inf',title:esc(d.title||'Тема'),lesson:paras(d.lesson||''),cs:lines(d.cs||''),q:(d.q||[]).map(function(q){return{t:esc(q.t),o:(q.o||[]).map(function(x){return esc(x)}),a:q.a|0,e:esc(q.e||'')}}),img:''}}));MAXP=T.reduce(function(s,t){return s+t.q.length},0);if(S.t>=T.length){S.t=0;S.v='home'}}
+function tmsg(t,ok){var e=document.getElementById("tmsg");if(e)e.innerHTML=t?"<div class='"+(ok?"note":"warn")+"'>"+esc(t)+"</div>":""}
+function teachForm(){var s="<div class='card'><p><b>Новая тема</b></p><div class='f'><select id='ts' aria-label='Предмет'>"+SJ.map(function(x){return "<option value='"+x.id+"'>"+x.n+"</option>"}).join("")+"</select><input id='tti' maxlength='80' placeholder='Название темы' aria-label='Название темы'></div><textarea id='tl' placeholder='Текст урока. Пустая строка начинает новый абзац.' aria-label='Текст урока' style='min-height:140px'></textarea><textarea id='tc' placeholder='Шпаргалка: каждая строка станет пунктом списка' aria-label='Шпаргалка' style='margin-top:8px'></textarea><p class='muted' style='margin:12px 0 4px'>Вопросы теста: заполните от одного до пяти.</p>";
+ for(var i=0;i<5;i++){s+="<div class='card' style='margin-bottom:8px'><input id='qt"+i+"' placeholder='Вопрос "+(i+1)+"' aria-label='Вопрос "+(i+1)+"' style='width:100%;margin-bottom:6px'>";for(var j=0;j<4;j++)s+="<input id='qo"+i+"_"+j+"' placeholder='Вариант "+(j+1)+"' aria-label='Вариант "+(j+1)+" вопроса "+(i+1)+"' style='width:100%;margin-bottom:6px'>";s+="<div class='f'><select id='qa"+i+"' aria-label='Верный вариант'><option value='0'>Верный: вариант 1</option><option value='1'>Верный: вариант 2</option><option value='2'>Верный: вариант 3</option><option value='3'>Верный: вариант 4</option></select><input id='qe"+i+"' placeholder='Пояснение к ответу' aria-label='Пояснение'></div></div>"}
+ return s+"<div id='tmsg'></div><button class='btn' data-a='addtopic'>Опубликовать тему</button></div>"}
+function addTopic(){
+ if(!D.db||!D.canEdit)return;
+ var v=function(i){var e=document.getElementById(i);return e?e.value.trim():""};
+ var title=v("tti"),lesson=v("tl"),qs=[];
+ for(var i=0;i<5;i++){var qt=v("qt"+i),o=[0,1,2,3].map(function(j){return v("qo"+i+"_"+j)});
+  if(qt&&o.every(Boolean))qs.push({t:qt.slice(0,300),o:o.map(function(x){return x.slice(0,200)}),a:+v("qa"+i),e:v("qe"+i).slice(0,400)});
+  else if(qt||o.some(Boolean)){tmsg("Вопрос "+(i+1)+" заполнен не полностью");return}}
+ if(!title||!lesson||!qs.length){tmsg("Нужны название, текст урока и хотя бы один полный вопрос");return}
+ D.db.collection("topics").add({subj:v("ts"),title:title.slice(0,80),lesson:lesson.slice(0,6000),cs:v("tc").slice(0,1500),q:qs,ts:Date.now()}).then(function(){render();tmsg("Тема добавлена. Ученики увидят её в списке предмета.",1)}).catch(function(){tmsg("Не удалось сохранить. Нужны права редактора.")})}
+function liveTeach(){if(!D.topics.length)return "<p class='muted'>Пока нет тем, добавленных учителями.</p>";return D.topics.map(function(d){var sn=(SJ.filter(function(x){return x.id===d.subj})[0]||{}).n||"";return "<div class='post'><b>"+esc(d.title||"")+"</b> <small>"+esc(sn)+" · "+(d.q||[]).length+" вопр.</small> <button class='back' style='margin:0 0 0 8px' data-a='deltopic' data-id='"+esc(d._id)+"'>Удалить</button></div>"}).join("")}
+var TIPS=[['Занимайтесь короткими блоками.','Работайте 25–30 минут, потом делайте перерыв 5 минут. Для этого вверху есть таймер.'],['Перескажите урок своими словами.','Прочитайте тему, закройте текст и объясните её вслух. Так видно, что вы уже поняли.'],['Проверяйте себя тестом, а не перечитывайте.','Когда вы вспоминаете ответ сами, он запоминается лучше, чем при повторном чтении.'],['Разбирайте ошибки сразу.','После теста прочитайте объяснения и пройдите «Только ошибки».'],['Повторяйте с паузами.','Вернитесь к теме на следующий день, через 3 дня и через неделю.'],['Решайте задачи сами, потом сверяйтесь.','Сначала попробуйте без подсказок, затем откройте разбор по шагам в папке «Формулы и задачи».'],['Рисуйте схемы и пишите шпаргалку своими словами.','Рука и память работают вместе: формулу, которую вы нарисовали, запомнить проще.'],['Объясните тему другу.','Если не получается объяснить, значит там есть пробел. Задайте вопрос в обсуждениях.'],['Заботьтесь о себе.','Спите достаточно, пейте воду и убирайте телефон на время занятия.']];
+var TM={left:1800,run:false,end:0,done:false};
+function fmt(s){var m=Math.floor(s/60),x=s%60;return (m<10?"0":"")+m+":"+(x<10?"0":"")+x}
+function drawTm(){var e=document.getElementById("tmr");if(!e)return;e.className="tmr"+(TM.left>0&&TM.left<=300?" low":"");e.innerHTML="<span class='lbl'>Таймер занятия</span><b>"+fmt(TM.left)+"</b>"+(TM.done?"<span class='lbl'>Время вышло: перерыв 5 минут</span>":"")+"<button class='btn' data-a='tgo'>"+(TM.run?"Пауза":(TM.done?"Заново":(TM.left<1800?"Продолжить":"Старт")))+"</button><button class='btn ghost' data-a='trst'>Сброс</button>"}
+function tmReset(){TM={left:1800,run:false,end:0,done:false};drawTm()}
+function tmToggle(){if(TM.done){tmReset()}if(TM.run){TM.run=false}else{TM.run=true;TM.end=Date.now()+TM.left*1000}drawTm()}
+setInterval(function(){if(!TM.run)return;TM.left=Math.max(0,Math.round((TM.end-Date.now())/1000));if(TM.left===0){TM.run=false;TM.done=true;try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(x){}drawTm();return}var e=document.getElementById("tmr"),b=e&&e.querySelector("b");if(b)b.textContent=fmt(TM.left);if(e&&TM.left<=300)e.className="tmr low"},500);
+document.getElementById("tmr").addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(!b)return;var a=b.getAttribute("data-a");if(a==="tgo")tmToggle();else if(a==="trst")tmReset()});
+drawTm();
+var Pf=null;try{Pf=JSON.parse(localStorage.getItem("inf-profile")||"null")}catch(e){Pf=null}
+var D={db:null,uid:null,scores:[],posts:[],sr:false,pr:false,off:false,werr:false,slow:false,topics:[],canEdit:false};
+var MAXP=T.reduce(function(s,t){return s+t.q.length},0);
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
+function myTotal(){return T.reduce(function(s,t){return s+(P[t.id]||0)},0)}
+function syncScore(){if(!D.db||!D.uid||!Pf)return;var r=D.db.doc("scores/"+D.uid);var p=done()?r.set({name:Pf.name,cls:Pf.cls,total:myTotal(),done:done(),ts:Date.now()}):r.delete();p.then(function(){D.werr=false}).catch(function(){D.werr=true;refreshLive()})}
+function doPost(){var el=document.getElementById("pt");if(!el||!Pf||!D.db||!D.uid)return;var tx=el.value.trim().slice(0,500);if(!tx)return;D.db.collection("posts").add({t:T[S.tt].id,name:Pf.name,cls:Pf.cls,uid:D.uid,text:tx,ts:Date.now()}).then(function(){D.werr=false;el.value=""}).catch(function(){D.werr=true;refreshLive()})}
+function delPost(id){if(D.db&&id)D.db.doc("posts/"+id).delete().catch(function(){})}
+function profForm(){var g=Pf?parseInt(Pf.cls)||9:9,l=Pf?Pf.cls.replace(/^\d+/,""):"А",o="",lo="";for(var i=5;i<=11;i++)o+="<option"+(i===g?" selected":"")+">"+i+"</option>";["А","Б","В","Г","Д"].forEach(function(x){lo+="<option"+(x===l?" selected":"")+">"+x+"</option>"});return "<div class='card'><p><b>Ваш профиль</b></p><p class='muted'>Введите имя или ник. Его увидят все, кто откроет страницу.</p>"+(S.msg?"<div class='warn'>"+S.msg+"</div>":"")+"<div class='f'><input id='pn' maxlength='30' placeholder='Имя или ник' aria-label='Имя или ник' value='"+esc(Pf?Pf.name:"")+"'><select id='pg' aria-label='Класс'>"+o+"</select><select id='pl' aria-label='Буква класса'>"+lo+"</select></div><button class='btn' data-a='saveprof'>Сохранить</button></div>"}
+function profBar(){return Pf&&!S.edit?"<p class='muted'>Вы: <b>"+esc(Pf.name)+"</b>, "+esc(Pf.cls)+" класс. <button class='back' style='margin:0' data-a='editprof'>Изменить</button></p>":profForm()}
+function offMsg(){return "<div class='warn'>Рейтинг и обсуждения работают, когда страница открыта по ссылке из Claude с входом в аккаунт. Сейчас данные недоступны.</div>"}
+function wMsg(){return D.werr?"<div class='warn'>У вас есть только право читать. Чтобы попасть в рейтинг и писать сообщения, владелец страницы должен выдать доступ «Участник».</div>":(D.db&&!D.uid?"<div class='warn'>Войдите в аккаунт, чтобы попасть в рейтинг и писать сообщения.</div>":"")}
+function liveRating(){
+ if(D.off)return offMsg();
+ if(!D.sr)return "<p class='muted'>"+(D.slow?"Данные пока не загрузились. Проверьте соединение.":"Загружаем рейтинг…")+"</p>";
+ var g={};D.scores.forEach(function(s){var c=s.cls||"?";g[c]=g[c]||{n:0,sum:0};g[c].n++;g[c].sum+=s.total||0});
+ var rows=Object.keys(g).map(function(c){return{c:c,n:g[c].n,avg:g[c].sum/g[c].n}}).sort(function(a,b){return b.avg-a.avg});
+ var h=wMsg();
+ if(!rows.length)return h+"<p class='muted'>Пока никто не прошёл тесты. Станьте первым.</p>";
+ h+="<h2>Классы</h2><div class='card'><table class='tbl'><tr><th>Место</th><th>Класс</th><th>Средний балл</th><th>Учеников</th></tr>";
+ rows.forEach(function(r,i){h+="<tr><td>"+(i+1)+"</td><td><b>"+esc(r.c)+"</b></td><td>"+r.avg.toFixed(1)+" из "+MAXP+"</td><td>"+r.n+"</td></tr>"});
+ h+="</table></div><h2 style='margin-top:22px'>Ученики</h2><div class='f'><select id='fcls' aria-label='Фильтр по классу'><option value=''>Все классы</option>"+rows.map(function(r){return "<option"+(r.c===S.f?" selected":"")+">"+esc(r.c)+"</option>"}).join("")+"</select></div>";
+ var list=D.scores.filter(function(s){return !S.f||s.cls===S.f}).sort(function(a,b){return (b.total||0)-(a.total||0)||(b.done||0)-(a.done||0)}).slice(0,30);
+ h+="<div class='card'><table class='tbl'><tr><th>Место</th><th>Ученик</th><th>Класс</th><th>Баллы</th></tr>";
+ list.forEach(function(s,i){h+="<tr"+(s._id===D.uid?" class='me'":"")+"><td>"+(i+1)+"</td><td>"+esc(s.name||"Аноним")+(s._id===D.uid?" (вы)":"")+"</td><td>"+esc(s.cls||"")+"</td><td>"+(s.total||0)+" из "+MAXP+"</td></tr>"});
+ return h+"</table></div>"}
+function liveTalk(){
+ if(D.off)return offMsg();
+ if(!D.pr)return "<p class='muted'>"+(D.slow?"Данные пока не загрузились. Проверьте соединение.":"Загружаем обсуждение…")+"</p>";
+ var id=T[S.tt].id,l=D.posts.filter(function(p){return p.t===id}),h=wMsg();
+ if(!l.length)return h+"<p class='muted'>В этой теме пока нет сообщений. Задайте первый вопрос.</p>";
+ l.forEach(function(p){var dt=new Date(p.ts||0).toLocaleString("ru-RU",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});h+="<div class='post'><b>"+esc(p.name||"Аноним")+"</b> <small>"+esc(p.cls||"")+" · "+dt+"</small><p style='margin:4px 0 0;white-space:pre-wrap'>"+esc(p.text||"")+"</p>"+(p.uid&&p.uid===D.uid?"<button class='back' style='margin:4px 0 0' data-a='delpost' data-id='"+esc(p._id)+"'>Удалить</button>":"")+"</div>"});
+ return h}
+function refreshLive(){var el=document.getElementById("live");if(!el)return;el.innerHTML=S.v==="rating"?liveRating():S.v==="talk"?liveTalk():S.v==="teach"?liveTeach():""}
+async function initDb(){
+ if(!window.claude||!window.claude.use){D.off=true;return}
+ try{var db=await window.claude.use("db"),u=await window.claude.use("user");
+  if(!db){D.off=true;refreshLive();return}
+  D.db=db;D.uid=u?await u.id():null;D.canEdit=!!(u&&await u.canEdit());db.collection("topics").orderBy("ts","asc").limit(300).onSnapshot(function(s){D.topics=s.docs.map(function(d){var x=d.data();x._id=d.id;return x});rebuildT();if(S.v==="home")render();else refreshLive()},function(){});if(S.v==="home")render();
+  setTimeout(function(){if(!D.sr||!D.pr){D.slow=true;refreshLive()}},10000);
+  db.collection("scores").onSnapshot(function(s){D.scores=s.docs.map(function(d){var x=d.data();x._id=d.id;return x});D.sr=true;refreshLive()},function(){D.off=true;refreshLive()});
+  db.collection("posts").orderBy("ts","desc").limit(300).onSnapshot(function(s){D.posts=s.docs.map(function(d){var x=d.data();x._id=d.id;return x});D.pr=true;refreshLive()},function(){D.off=true;refreshLive()});
+  syncScore();refreshLive()
+ }catch(e){D.off=true;refreshLive()}}
+app.addEventListener("change",function(e){if(e.target.id==="fcls"){S.f=e.target.value;refreshLive()}});
+initDb();
+function beginQ(l){S.retry=!!l;S.L=l||T[S.t].q.map(function(_,i){return i});S.v="quiz";S.i=0;S.sel=null;S.sc=0;S.wr=[]}
+app.addEventListener("click",function(e){
+ var b=e.target.closest("[data-a]");if(!b||b.disabled)return;
+ var a=b.getAttribute("data-a"),k=+b.getAttribute("data-k");
+ if(a==="home")S.v="home";
+ else if(a==="open"){S.t=k;S.v="lesson"}
+ else if(a==="start"){beginQ(null)}
+ else if(a==="retry"){beginQ(S.wr.map(function(w){return w.qi}))}
+ else if(a==="ans"){S.sel=k;var qi=S.L[S.i];if(k===T[S.t].q[qi].a)S.sc++;else S.wr.push({qi:qi,ch:k});render();return}
+ else if(a==="next"){if(S.i+1<S.L.length){S.i++;S.sel=null}else{if(!S.retry){P[T[S.t].id]=S.sc;save();syncScore()}S.v="result"}}
+ else if(a==="final")S.v="final";
+ else if(a==="cheat"){S.c=k;S.v="cheat"}
+ else if(a==="rating"){S.v="rating";S.edit=false;S.msg=""}
+ else if(a==="talk"){S.v="talk";S.edit=false;S.msg=""}
+ else if(a==="editprof"){S.edit=true}
+ else if(a==="saveprof"){var pn=(document.getElementById("pn").value||"").trim().slice(0,30);if(!pn){S.msg="Введите имя или ник";render();return}Pf={name:pn,cls:document.getElementById("pg").value+document.getElementById("pl").value};try{localStorage.setItem("inf-profile",JSON.stringify(Pf))}catch(x){}S.edit=false;S.msg="";syncScore()}
+ else if(a==="ttopic"){S.tt=k}
+ else if(a==="post"){doPost();return}
+ else if(a==="delpost"){delPost(b.getAttribute("data-id"));return}
+ else if(a==="subj"){S.sj=b.getAttribute("data-s")}
+ else if(a==="folder"){S.v="folder"}
+ else if(a==="tips"){S.v="tips"}
+ else if(a==="tstart"){if(!TM.run)tmToggle();return}
+ else if(a==="fsubj"){S.fj=b.getAttribute("data-s")}
+ else if(a==="teach"){S.v="teach"}
+ else if(a==="addtopic"){addTopic();return}
+ else if(a==="deltopic"){if(D.db)D.db.doc("topics/"+b.getAttribute("data-id")).delete().catch(function(){});return}
+ else if(a==="start2"){S.t=k;beginQ(null)}
+ else if(a==="reset"){if(confirm("Удалить все результаты?")){P={};save();syncScore()}S.v="home"}
+ render();
+});
+render();
+</script>
+</body>
+</html>
